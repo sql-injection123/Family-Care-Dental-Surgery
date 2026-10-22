@@ -38,7 +38,7 @@ const BookAppointment = () => {
                 <Shield size={48} className="mx-auto mb-4 text-primary-200" />
                 <h3 className="text-xl font-bold mb-2">Safe & Secure</h3>
                 <p className="text-primary-100 text-sm leading-relaxed">
-                  Your privacy is important to us. All information submitted is encrypted and kept strictly confidential according to HIPAA guidelines.
+                  Your privacy is important to us. All medical and personal information is kept strictly confidential in accordance with Zambian patient privacy and data protection regulations.
                 </p>
               </div>
             </div>

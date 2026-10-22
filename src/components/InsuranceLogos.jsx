@@ -132,7 +132,7 @@ const InsuranceLogos = () => {
           <div className="text-center sm:text-left">
             <h4 className="font-bold text-slate-900 text-base">Not sure if your policy covers your treatment?</h4>
             <p className="text-slate-600 text-sm mt-1">
-              Bring your insurance card with you, or call us at **+260 97771 47 54** before your visit. Our team will verify your benefits and explain your coverage details.
+              Bring your insurance card with you, or call us at <strong className="text-slate-900 font-semibold">+260 97771 47 54</strong> before your visit. Our team will verify your benefits and explain your coverage details.
             </p>
           </div>
         </div>

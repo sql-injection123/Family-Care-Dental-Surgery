@@ -128,7 +128,7 @@ const Home = () => {
       <SubmitReview onNewReview={() => setReviewsUpdated((prev) => !prev)} />
 
       {/* Testimonials Slider */}
-      <section className="py-20 relative overflow-hidden bg-primary-600">
+      <section id="reviews" className="py-20 relative overflow-hidden bg-primary-600 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">What Our Patients Say</h2>

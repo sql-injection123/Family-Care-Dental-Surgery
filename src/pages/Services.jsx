@@ -1,10 +1,12 @@
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { FaCheckCircle } from 'react-icons/fa';
 import { 
-  FaHeart,FaShieldAlt, FaCoffee, FaHeartbeat, FaFlask, 
-  FaCut, FaRegCalendarAlt, FaPhoneAlt, FaCheckCircle 
-} from 'react-icons/fa';
-import { Bubbles,SmilePlus,Pipette,Scissors, HeartHandshake, HeartIcon, Coffee, ShieldAlertIcon, Shield, HeartPulseIcon, ShieldCheck, ShieldEllipsis, Phone, CalendarHeart } from 'lucide-react';
+  SmilePlus, Sparkles, Wand2, Shield, 
+  HeartHandshake, Activity, ShieldCheck, 
+  Sparkle, Phone, CalendarHeart 
+} from 'lucide-react';
 
 const ServiceDetailsCard = ({ icon: Icon, title, description, benefits, delay = 0, id = "" }) => {
   return (
@@ -56,21 +58,21 @@ const Services = () => {
     },
     {
       id: "teeth-cleaning",
-      icon: Bubbles,
+      icon: Sparkles,
       title: "Teeth Cleaning",
       description: "Professional prophylaxis to remove harmful plaque, tartar, and stains that normal brushing misses.",
       benefits: ["Fresher breath", "Reduced cavity risk", "Gum disease prevention"]
     },
     {
       id: "teeth-whitening",
-      icon: Pipette,
+      icon: Sparkle,
       title: "Teeth Whitening",
       description: "Safe, effective professional whitening treatments to dramatically brighten your smile in a single visit.",
       benefits: ["Immediate results", "Safe for enamel", "Long-lasting brightness"]
     },
     {
       id: "tooth-extraction",
-      icon: Scissors,
+      icon: Shield,
       title: "Tooth Extraction",
       description: "Gentle, pain-free extractions including wisdom teeth removal, performed with advanced anesthesia techniques.",
       benefits: ["Pain relief", "Prevents crowding", "Quick recovery protocols"]
@@ -84,14 +86,14 @@ const Services = () => {
     },
     {
       id: "orthodontics",
-      icon: HeartPulseIcon,
+      icon: Activity,
       title: "Braces / Orthodontics",
-      description: "Traditional braces and clear aligner systems (like Invisalign) to straighten teeth and correct bite issues.",
+      description: "Traditional braces and clear aligner systems to straighten teeth and correct bite issues.",
       benefits: ["Improved aesthetics", "Easier cleaning", "Better bite function"]
     },
     {
       id: "dental-implants",
-      icon: ShieldEllipsis,
+      icon: Wand2,
       title: "Dental Implants",
       description: "The gold standard for tooth replacement. Permanent titanium posts topped with natural-looking crowns.",
       benefits: ["Looks & feels natural", "Permanent solution", "Prevents bone loss"]

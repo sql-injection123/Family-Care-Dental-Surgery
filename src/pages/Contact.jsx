@@ -10,9 +10,10 @@ const Contact = () => {
         
         {/* Page Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">Contact Us</h1>
-          <p className="text-lg text-slate-600">
-            We're here to answer any questions you may have. Give us a call, send a message, or drop by our clinic.
+          <p className="text-sm font-semibold text-primary-600 uppercase tracking-widest mb-3">Contact Us</p>
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">Get in touch with us.</h1>
+          <p className="text-lg text-slate-500">
+            We are here to help! We'd love to hear from you — please use the form below to send us your questions, feedback, or inquiries.
           </p>
         </div>
 

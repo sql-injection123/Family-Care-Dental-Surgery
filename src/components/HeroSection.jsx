@@ -6,18 +6,20 @@ import { Link } from 'react-router-dom';
 import CountUp from '../components/CountUp';
 
 const HeroSection = () => {
-  const [reviewCount, setReviewCount] = useState(0);
+  const [reviewCount, setReviewCount] = useState(150);
+  const happyPatients = 3500;
 
   useEffect(() => {
-    // Fetch reviews from your backend
     const fetchReviews = async () => {
       try {
         const res = await fetch('/api/reviews');
-        if (!res.ok) throw new Error('Failed to fetch reviews');
+        if (!res.ok) return;
         const data = await res.json();
-        setReviewCount(data.length); // total number of reviews
+        if (Array.isArray(data) && data.length > 0) {
+          setReviewCount(150 + data.length);
+        }
       } catch (err) {
-        console.error(err);
+        console.warn('Could not fetch reviews, using default stats:', err);
       }
     };
     fetchReviews();
@@ -76,8 +78,10 @@ const HeroSection = () => {
                   <ShieldCheck size={24} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-900">Quality Care</h4>
-                  <p className="text-sm text-slate-500">Patient-focused</p>
+                  <h4 className="font-bold text-slate-900">
+                    <CountUp end={reviewCount} duration={2000} />+ Reviews
+                  </h4>
+                  <p className="text-sm text-slate-500">5-Star Rated Care</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -87,7 +91,7 @@ const HeroSection = () => {
                 <div>
                   <h4 className="font-bold text-slate-900">Happy Patients</h4>
                   <p className="text-sm text-slate-500">
-                    <CountUp end={reviewCount} duration={2000} />+ trusted reviews
+                    <CountUp end={happyPatients} duration={2000} />+ smiles cared for
                   </p>
                 </div>
               </div>
@@ -123,7 +127,7 @@ const HeroSection = () => {
               <div>
                 <p className="text-xs text-slate-500 font-medium">Trusted by</p>
                 <p className="text-sm font-bold text-slate-900">
-                  <CountUp end={reviewCount} duration={2000} />+ Happy Patients
+                  <CountUp end={happyPatients} duration={2000} />+ Happy Patients
                 </p>
               </div>
             </motion.div>

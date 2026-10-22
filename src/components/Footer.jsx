@@ -25,14 +25,23 @@ const Footer = () => {
               Providing exceptional, comprehensive dental care for patients of all ages in a modern and relaxing environment. Your smile is our top priority.
             </p>
             <div className="flex space-x-4 pt-2">
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors">
+              <a 
+                href="https://www.facebook.com/search/top?q=Family%20Care%20Dental%20Surgery-Lusaka" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label="Family Care Dental Surgery on Facebook"
+                className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors"
+              >
                 <Facebook size={18} />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors">
-                <Instagram size={18} />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary-600 hover:text-white transition-colors">
-                <Twitter size={18} />
+              <a 
+                href="https://wa.me/260977714754?text=Hello%20Family%20Care%20Dental%20Surgery" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-green-600 hover:text-white transition-colors"
+              >
+                <Phone size={18} />
               </a>
             </div>
           </div>
@@ -43,7 +52,7 @@ const Footer = () => {
             <ul className="space-y-3">
               <li><Link to="/about" className="text-sm hover:text-primary-400 transition-colors">About Our Clinic</Link></li>
               <li><Link to="/services" className="text-sm hover:text-primary-400 transition-colors">Our Services</Link></li>
-              <li><Link to="/contact" className="text-sm hover:text-primary-400 transition-colors">Patient Reviews</Link></li>
+              <li><Link to="/#reviews" className="text-sm hover:text-primary-400 transition-colors">Patient Reviews</Link></li>
               <li><Link to="/book-appointment" className="text-sm hover:text-primary-400 transition-colors">Book an Appointment</Link></li>
               <li><Link to="/contact" className="text-sm hover:text-primary-400 transition-colors">Contact Us</Link></li>
             </ul>

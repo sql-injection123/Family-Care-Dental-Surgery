@@ -1,22 +1,29 @@
 // src/components/CountUp.jsx
 import React, { useEffect, useState } from 'react';
 
-const CountUp = ({ end, duration = 50000 }) => {
+const CountUp = ({ end = 0, duration = 2000 }) => {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    let start = 0;
-    const increment = Math.ceil(end / (duration / 50000)); // update every 20ms
-    const interval = setInterval(() => {
-      start += increment;
-      if (start >= end) {
-        start = end;
-        clearInterval(interval);
-      }
-      setCount(start);
-    }, 20);
+    const target = Number(end) || 0;
+    if (target <= 0) return;
 
-    return () => clearInterval(interval);
+    const stepTime = 25; // 40 updates per second
+    const totalSteps = Math.max(1, Math.round(duration / stepTime));
+    const increment = Math.max(1, Math.ceil(target / totalSteps));
+
+    let current = 0;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        setCount(target);
+        clearInterval(timer);
+      } else {
+        setCount(current);
+      }
+    }, stepTime);
+
+    return () => clearInterval(timer);
   }, [end, duration]);
 
   return <span>{count.toLocaleString()}</span>;

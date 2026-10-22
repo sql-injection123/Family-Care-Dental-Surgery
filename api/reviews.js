@@ -1,42 +1,59 @@
-import { MongoClient } from "mongodb";
-
-const uri = process.env.MONGO_URI;
-
-let client = new MongoClient(uri);
+// api/reviews.js
+import { getDb } from "./_db.js";
 
 export default async function handler(req, res) {
+  try {
+    const db = await getDb();
+    const collection = db.collection("reviews");
 
-  await client.connect();
+    // GET REVIEWS
+    if (req.method === "GET") {
+      const reviews = await collection
+        .find({})
+        .sort({ createdAt: -1 })
+        .limit(50)
+        .toArray();
 
-  const db = client.db("familycaredb");
-  const collection = db.collection("reviews");
+      return res.status(200).json(reviews);
+    }
 
-  // GET REVIEWS
-  if (req.method === "GET") {
+    // CREATE REVIEW
+    if (req.method === "POST") {
+      const { name, message, rating } = req.body || {};
 
-    const reviews = await collection
-      .find({})
-      .sort({ createdAt: -1 }) // newest first
-      .toArray();
+      if (!name || !message) {
+        return res.status(400).json({ message: "Name and review message are required." });
+      }
 
-    return res.status(200).json(reviews);
-  }
+      const parsedRating = Math.min(5, Math.max(1, Number(rating) || 5));
 
-  // CREATE REVIEW
-  if (req.method === "POST") {
+      const review = {
+        name: String(name).trim().slice(0, 80),
+        message: String(message).trim().slice(0, 600),
+        rating: parsedRating,
+        createdAt: new Date(),
+      };
 
-    const review = {
-      ...req.body,
-      createdAt: new Date()
-    };
+      const result = await collection.insertOne(review);
 
-    const result = await collection.insertOne(review);
+      return res.status(201).json({
+        _id: result.insertedId,
+        ...review,
+      });
+    }
 
-    return res.status(201).json({
-      _id: result.insertedId,
-      ...review
+    return res.status(405).json({ message: "Method not allowed" });
+
+  } catch (error) {
+    console.error("Reviews API error:", error.message || error);
+    
+    // For GET requests, return an empty list gracefully so the frontend does not crash
+    if (req.method === "GET") {
+      return res.status(200).json([]);
+    }
+
+    return res.status(500).json({
+      message: "Failed to process review request.",
     });
   }
-
-  res.status(405).json({ message: "Method not allowed" });
 }

@@ -16,10 +16,7 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location]);
+  const closeMenu = () => setIsOpen(false);
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -60,11 +57,14 @@ const Navbar = () => {
               ))}
             </div>
             
-            <div className="flex items-center gap-4 border-l border-slate-200 pl-6">
+            <div className="flex items-center gap-3 border-l border-slate-200 pl-6">
               <a href="tel:+260977714754" className="flex items-center gap-2 text-slate-600 hover:text-primary-600 font-medium text-sm transition-colors">
                 <Phone size={16} />
                 <span>+260 97771 47 54</span>
               </a>
+              <Link to="/register" className="btn-secondary text-sm px-5 py-2">
+                Register
+              </Link>
               <Link to="/book-appointment" className="btn-primary text-sm px-5 py-2">
                 Book Appointment
               </Link>
@@ -97,6 +97,7 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.path}
+                  onClick={closeMenu}
                   className={`block px-3 py-3 rounded-md text-base font-medium ${
                     location.pathname === link.path 
                       ? 'bg-primary-50 text-primary-600' 
@@ -107,12 +108,20 @@ const Navbar = () => {
                 </Link>
               ))}
               <div className="pt-4 mt-2 border-t border-slate-100 px-3">
-                <a href="tel:+260977714754" className="flex items-center justify-center gap-2 w-full mb-3 text-slate-600 font-medium py-3 rounded-md bg-slate-50">
+                <a href="tel:+260977714754" onClick={closeMenu} className="flex items-center justify-center gap-2 w-full mb-3 text-slate-600 font-medium py-3 rounded-md bg-slate-50">
                   <Phone size={18} />
                   <span>Call +260 97771 47 54</span>
                 </a>
                 <Link
+                  to="/register"
+                  onClick={closeMenu}
+                  className="w-full btn-secondary py-3 rounded-lg text-center justify-center flex mb-2"
+                >
+                  Register
+                </Link>
+                <Link
                   to="/book-appointment"
+                  onClick={closeMenu}
                   className="w-full btn-primary py-3 rounded-lg text-center justify-center flex"
                 >
                   Book Appointment

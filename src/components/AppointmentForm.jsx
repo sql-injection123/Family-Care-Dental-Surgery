@@ -28,32 +28,48 @@ const AppointmentForm = () => {
     setIsSubmitting(true);
     setError(null);
 
+    let dbSaved = false;
+    let emailSent = false;
+
+    // 1️⃣ Attempt to save appointment to MongoDB
     try {
-      // 1️⃣ Save appointment to MongoDB
       const response = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(formData),
       });
+      if (response.ok) {
+        dbSaved = true;
+      } else {
+        console.warn("MongoDB appointment save returned non-OK status");
+      }
+    } catch (dbErr) {
+      console.warn("MongoDB appointment save failed, continuing with email fallback:", dbErr);
+    }
 
-      if (!response.ok) throw new Error("Failed to save appointment");
+    // 2️⃣ Attempt email notification via EmailJS
+    try {
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_APPOINTMENT;
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-      // 2️⃣ Send email notification
-      await emailjs.sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID_APPOINTMENT,
-        form.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      );
+      if (serviceId && templateId && publicKey) {
+        await emailjs.sendForm(serviceId, templateId, form.current, publicKey);
+        emailSent = true;
+      }
+    } catch (emailErr) {
+      console.warn("EmailJS notification error:", emailErr);
+    }
 
-      // 3️⃣ Show success UI
+    setIsSubmitting(false);
+
+    // 3️⃣ If either storage or email succeeded, confirm booking
+    if (dbSaved || emailSent) {
       setIsSubmitted(true);
-
-    } catch (err) {
-      console.error("Appointment request failed:", err);
-      setError("Something went wrong. Please try again or call us.");
-    } finally {
-      setIsSubmitting(false);
+    } else {
+      setError(
+        "We were unable to process your request online right now. Please call +260 97771 47 54 or reach out directly on WhatsApp."
+      );
     }
   };
 
@@ -91,9 +107,21 @@ const AppointmentForm = () => {
 
       <form ref={form} onSubmit={handleSubmit} className="space-y-6">
         {error && (
-          <div className="bg-red-50 text-red-600 p-4 rounded-xl text-sm flex items-center gap-3">
-            <AlertCircle size={18} />
-            <p>{error}</p>
+          <div className="bg-red-50 text-red-700 border border-red-200 p-4 rounded-xl text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <AlertCircle size={20} className="shrink-0 text-red-500" />
+              <p>{error}</p>
+            </div>
+            <a
+              href={`https://wa.me/260977714754?text=${encodeURIComponent(
+                `Hello Family Care Dental, I would like to book an appointment for ${formData.name || 'a patient'}${formData.date ? ` on ${formData.date}` : ''}${formData.service ? ` for ${formData.service}` : ''}.`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 bg-green-500 hover:bg-green-600 text-white font-medium px-4 py-2 rounded-lg text-xs shrink-0 transition-colors"
+            >
+              Book via WhatsApp
+            </a>
           </div>
         )}
 
